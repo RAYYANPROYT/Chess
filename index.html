@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game with AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-wrapper">
+            <!-- Game Header -->
+            <div class="game-header">
+                <h1>♔ Chess Game ♚</h1>
+                <div class="game-info">
+                    <div class="turn-indicator">
+                        <span id="currentTurn">White's Turn</span>
+                    </div>
+                    <div class="game-status">
+                        <span id="gameStatus"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Game Area -->
+            <div class="game-area">
+                <!-- Left Panel - Captured Pieces -->
+                <div class="side-panel">
+                    <h3>Captured by White</h3>
+                    <div id="capturedBlack" class="captured-pieces"></div>
+                </div>
+
+                <!-- Chess Board -->
+                <div class="board-container">
+                    <div id="chessBoard" class="chess-board"></div>
+                    
+                    <!-- Promotion Modal -->
+                    <div id="promotionModal" class="promotion-modal hidden">
+                        <div class="promotion-content">
+                            <h3>Choose Promotion Piece</h3>
+                            <div class="promotion-pieces" id="promotionPieces"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Captured Pieces -->
+                <div class="side-panel">
+                    <h3>Captured by Black</h3>
+                    <div id="capturedWhite" class="captured-pieces"></div>
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <div class="difficulty-selector">
+                    <label for="difficulty">AI Difficulty:</label>
+                    <select id="difficulty">
+                        <option value="1">Easy</option>
+                        <option value="2" selected>Medium</option>
+                        <option value="3">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="color-selector">
+                    <label for="playerColor">Play as:</label>
+                    <select id="playerColor">
+                        <option value="white" selected>White</option>
+                        <option value="black">Black</option>
+                    </select>
+                </div>
+
+                <button id="newGameBtn" class="btn btn-primary">New Game</button>
+                <button id="undoBtn" class="btn btn-secondary">Undo Move</button>
+                <button id="hintBtn" class="btn btn-info">Hint</button>
+            </div>
+
+            <!-- Move History -->
+            <div class="move-history">
+                <h3>Move History</h3>
+                <div id="moveList" class="move-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chess.js"></script>
+    <script src="ai.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
